@@ -1,10 +1,10 @@
-<x-superAdminLayout>
+<x-superAdminLayout title="Super Admin Dashboard">
 
-    <div class="mb-3 mt-5">
+    <div class="mb-3">
         <strong>Total Admins:</strong> {{ $totalAdmins }}
     </div>
 
-   <div class="card shadow p-3">
+    <div class="card shadow p-3">
         <div class="table-responsive">
             <table class="table table-bordered">
                 <thead class="table-light">
@@ -26,4 +26,5 @@
             </table>
         </div>
     </div>
+
 </x-superAdminLayout>

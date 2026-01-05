@@ -1,24 +1,42 @@
+@props(['title' => 'Super Admin Panel'])
+
 <x-app-layout>
-    <div class="container-fluid pb-5">
+    <div class="container-fluid">
         <div class="row">
 
-            <!-- Left Nav -->
-            <div class="col-md-3 mb-4">
-                <div class="list-group">
-                    <a href="{{ route('super_admin.dashboard') }}" class="list-group-item list-group-item-action {{ request()->routeIs('super_admin.dashboard') ? 'active' : '' }}">
-                        Dashboard
-                    </a>
-                    <a href="{{ route('super_admin.create') }}" class="list-group-item list-group-item-action {{ request()->routeIs('super_admin.create') ? 'active' : '' }}">
-                        + Create Admin
-                    </a>
-                    <a href="{{ route('super_admin.totalAdmins') }}" class="list-group-item list-group-item-action {{ request()->routeIs('super_admin.totalAdmins') ? 'active' : '' }}">
-                        Total Admins
-                    </a>
-                </div>
+            {{-- Sidebar --}}
+            <div class="col-md-2 bg-light vh-100 p-3">
+
+                <h5 class="mb-4">{{ $title }}</h5>
+
+                <ul class="nav flex-column">
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('super_admin.dashboard') }}"
+                           class="nav-link {{ request()->routeIs('super_admin.dashboard') ? 'active fw-bold' : '' }}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('super_admin.create') }}"
+                           class="nav-link {{ request()->routeIs('super_admin.create') ? 'active fw-bold' : '' }}">
+                            + Create Admin
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('super_admin.totalAdmins') }}"
+                           class="nav-link {{ request()->routeIs('super_admin.totalAdmins') ? 'active fw-bold' : '' }}">
+                            Total Admins
+                        </a>
+                    </li>
+
+                </ul>
             </div>
 
-            <!-- Right Content -->
-            <div class="col-md-9">
+            {{-- Main Content --}}
+            <div class="col-md-10 p-4">
                 {{ $slot }}
             </div>
 

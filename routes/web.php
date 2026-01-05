@@ -6,6 +6,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\SuperAdmin\AdminController;
 use App\Http\Controllers\Admin\TaskController;
+use App\Http\Controllers\Employee\TaskController as EmployeeTaskController;
+
 
 
 
@@ -24,9 +26,32 @@ Route::get('/', function () {
 | Default Dashboard (optional)
 |--------------------------------------------------------------------------
 */
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    $role = auth()->user()->role;
+
+    if ($role === 'super_admin') {
+        return redirect()->route('super_admin.dashboard');
+    }
+
+    if ($role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    if ($role === 'employee') {
+        return redirect()->route('employee.dashboard');
+    }
+
+    abort(403);
+
+})->middleware('auth')->name('dashboard');
 
 /*
 |--------------------------------------------------------------------------
@@ -79,8 +104,20 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 });
 
-Route::middleware(['auth', 'role:employee'])->group(function () {
-    Route::get('/employee/dashboard', [EmployeeController::class, 'dashboard']);
+
+Route::middleware(['auth','role:employee'])->prefix('employee')->name('employee.')->group(function () {
+
+    Route::get('/dashboard', [EmployeeTaskController::class,'dashboard'])
+        ->name('dashboard');
+
+    Route::get('/tasks', [EmployeeTaskController::class,'index'])
+        ->name('tasks.list');
+
+    Route::get('/tasks/{id}/edit', [EmployeeTaskController::class,'edit'])
+        ->name('tasks.edit');
+
+    Route::put('/tasks/{id}', [EmployeeTaskController::class,'update'])
+        ->name('tasks.update');
 });
 
 /*

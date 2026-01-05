@@ -115,4 +115,5 @@ class TaskController extends Controller
 
         return redirect()->route('admin.tasks.list')->with('success','Task assigned successfully!');
     }
+    
 }

@@ -1,34 +1,47 @@
+@props(['title' => 'Admin Panel'])
+
 <x-app-layout>
-    <div class="container-fluid pb-5">
+    <div class="container-fluid">
         <div class="row">
 
-            <!-- Left Nav -->
-            <div class="col-md-3 mb-4">
-                <div class="list-group">
-                    
-                    <a href="{{ route('admin.dashboard') }}"
-                        class="list-group-item list-group-item-action {{ request()->routeIs('admin.employee.dashboard') ? 'active' : '' }}">
-                        Dashboard
-                    </a>
-                    <h2 class=" rounded text-gray-500 text-lg  p-2">Employees</h2>
-                            <a href="{{ route('admin.employees.list') }}"
-                                class="list-group-item list-group-item-action {{ request()->routeIs('admin.employees.list') ? 'active' : '' }}">
-                                List Employees
-                            </a>
-                    <h2 class="rounded text-gray-500 text-lg  p-2">Tasks</h2>
-                    <ul>
-                        <li>
-                            <a href="{{ route('admin.tasks.list') }}"
-                                class="list-group-item list-group-item-action {{ request()->routeIs('admin.tasks.list') ? 'active' : '' }}">
-                                 List Tasks
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+            {{-- Sidebar --}}
+            <div class="col-md-2 bg-light vh-100 p-3">
+
+                <h5 class="mb-4">{{ $title }}</h5>
+
+                <ul class="nav flex-column">
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.dashboard') }}"
+                           class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active fw-bold' : '' }}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item mt-3 text-muted small">
+                        Employees
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.employees.list') }}"
+                           class="nav-link {{ request()->routeIs('admin.employees.list') ? 'active fw-bold' : '' }}">
+                            List Employees
+                        </a>
+                    </li>
+
+                    <li class="nav-item mt-3 text-muted small">
+                        Tasks
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.tasks.list') }}"
+                           class="nav-link {{ request()->routeIs('admin.tasks.list') ? 'active fw-bold' : '' }}">
+                            List Tasks
+                        </a>
+                    </li>
+
+                </ul>
             </div>
 
-            <!-- Right Content -->
-            <div class="col-md-9">
+            <div class="col-md-10 p-4">
                 {{ $slot }}
             </div>
 

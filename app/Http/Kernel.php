@@ -33,6 +33,7 @@ class Kernel extends HttpKernel
 
     protected $routeMiddleware = [
     'auth' => \App\Http\Middleware\Authenticate::class,
+     'employee' => \App\Http\Middleware\EmployeeMiddleware::class,
     'role' => \App\Http\Middleware\RoleMiddleware::class,
 ];
 
